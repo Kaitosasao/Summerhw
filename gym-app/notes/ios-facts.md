@@ -1,0 +1,13 @@
+# iPhone Home Screen web app facts (checked Dec 2026, current iOS 27.3). Design for these.
+- Data typed in Safari does NOT carry over to the Home Screen app (separate storage). Install first, then log. Deleting the icon = deleting the data.
+- Saving a file out: use navigator.share({ files: [file] }) and share ONLY files. Build the file BEFORE the tap that shares it (share needs a fresh tap): two steps, "Prepare" then "Save". AbortError = the user cancelled, not an error. NEVER use <a download> in the installed app: it opens a full-screen preview with no way back. <a download> is fine only on desktop / when not standalone and share is missing.
+- File picker for restoring: omit `accept` (iOS greys out .json/.csv); validate the content instead.
+- Photos: <input type="file" accept="image/*"> offers library and camera. May be HEIC. Always decode (createImageBitmap with imageOrientation 'from-image', fall back to <img>) and redraw to canvas, longest side about 1600px, export JPEG. Huge canvases come out blank, so downscale in one drawImage call. Redrawing also strips location data. WebP export is unsupported.
+- Sound: Web Audio only, never <audio>. navigator.audioSession.type = 'ambient' mixes with the user's music. The silent switch and a locked screen both mute it. Resume the AudioContext inside a tap; recreate it if stuck.
+- No vibration (navigator.vibrate missing). No alert while the phone is locked: no way without a server. Timers stop in the background, so always compute from timestamps.
+- Screen Wake Lock works in Home Screen apps from iOS 18.4; it drops when hidden, so re-request on visibilitychange.
+- Inputs under 16px zoom the page. Avoid type="number" (comma bug); use type="text" inputMode="decimal" and accept both separators. inputmode="none" works.
+- Google sign-in: full-page redirect works (tested by others on iOS 27.2 from GitHub Pages). It opens in a Safari sheet that closes when the redirect lands inside the app's scope. In one report the callback stayed in the sheet, so storage was missing: offer retry and a "paste the address" fallback; keep state in localStorage, not sessionStorage. No popups.
+- IndexedDB before 27.3: put() that breaks a unique index deletes the record, so no unique secondary indexes. The connection can break after long suspension: reopen and retry.
+- Service worker: resuming the app does not check for updates; call registration.update() when the app becomes visible. Never force an update during a workout.
+- Current target: Safari 16.4 and later. No toSorted, Object.groupBy, structuredClone is fine. CSS nesting must not reach the output untranspiled.

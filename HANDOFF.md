@@ -4,15 +4,15 @@ Read this first when picking the work back up. Branch: `claude/intelligent-rubin
 
 ## State
 - Pushed: data layer, app frame (tabs, install screen, updates, sound, wake lock), build config with offline service worker, made-up sample data (`tools/`), shared wording helpers (`src/domain/describe.ts` with tests), file save/pick and muscle picker (`src/ui/files.tsx`, `MusclePicker.tsx`).
-- Not written yet: the exercise library. `src/library/` is empty. The library agent was stopped before it wrote anything, so it has to be written again. Until it exists, `tsc` and the data tests fail on the missing module. A stand-in is at `/tmp/claude-0/s/612666983395/scratchpad/stublib/exercises.ts` (scratch only, not in the repo).
+- Not written yet: the exercise library. `src/library/` is empty. The library agent was stopped before it wrote anything, so it has to be written again. Until it exists, `tsc` and the data tests fail on the missing module.
 - Not yet run: a build, a browser test, any real-device check.
 
 ## Next steps, in order
-1. Write `src/library/exercises.ts` (exports `LIBRARY`, `LIBRARY_BY_ID`; 150–190 exercises of the `LibraryExercise` type in `src/domain/types.ts`; use the name lists in the scratchpad `names/strong_names.txt` and `names/hevy_names.txt` for aliases), `src/library/programs.ts` (`PROGRAMS`, five starter programs), and `src/library/search.ts` (`searchExercises`, `matchExerciseName`). Add a small test file. Commit as soon as `npm run check` passes.
+1. Write `src/library/exercises.ts` (exports `LIBRARY`, `LIBRARY_BY_ID`; 150–190 exercises of the `LibraryExercise` type in `src/domain/types.ts`; use `gym-app/notes/names-strong.txt` and `names-hevy.txt` for aliases), `src/library/programs.ts` (`PROGRAMS`, five starter programs), and `src/library/search.ts` (`searchExercises`, `matchExerciseName`). Add a small test file. Commit as soon as `npm run check` passes.
 2. Write the remaining app shell: `routes.tsx` for each feature already has stubs; replace them as the screens get built.
 3. Build the workout screen, Today and welcome steps (task #7): number pad, rest dock, set rows, suggestions, rehab stops, summary, edit mode.
 4. Write `DECISIONS.md`, `README.md` (simple set-up steps: turn on GitHub Pages from the branch, open in Safari, Add to Home Screen first), and third-party licences.
-5. Feature screens (routines, history, progress, body, rehab, Google Health sync, backup and import). Briefs are in the scratchpad `briefs/`: `common.md` (rules for any agent), `google-health.md`, `import-formats.md`, `ios-facts.md`, `evidence.md`. Give each agent exclusive folders.
+5. Feature screens (routines, history, progress, body, rehab, Google Health sync, backup and import). Research and decisions are in `gym-app/notes/`: start with `design.md`, then `ios-facts.md`, `import-formats.md`, `google-health.md`, `evidence.md`. `agents.md` has rules for helper agents, if any are used.
 6. Verify: `npm run check`, `npm run build` into `../docs`, Playwright run in Chromium and WebKit, independent review, fixes.
 
 ## Commands
