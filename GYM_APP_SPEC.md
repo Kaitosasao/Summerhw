@@ -26,11 +26,11 @@ A simple, fast gym logger that goes further than the competition in three ways:
 
 1. **Per-muscle volume and goals.** Each muscle group can have its own goal. For example, upper body for hypertrophy and legs for strength.
 2. **Recovery and effort context.** Heart rate, HRV, resting heart rate and sleep (from HealthKit) sit next to training data. The user rates effort per set (RPE/RIR).
-3. **Rehab mode.** A clinician-approved plan with restrictions, phases, pain and swelling check-ins, and safety flags. Used for things like ACL recovery.
+3. **Rehab mode.** A clinician-approved plan with restrictions, phases, pain and swelling check-ins, and safety flags. Used for recovery from an injury or surgery.
 
 Also includes body measurements and private progress photos.
 
-Target user: a serious lifter who wants fast logging, good charts, and control over their own data. The first user is the owner, who is recovering from ACL surgery and wants leg strength work under a physical therapist's plan and upper-body hypertrophy work.
+Target user: a serious lifter who wants fast logging, good charts, and control over their own data. It should also suit someone who trains different body parts for different reasons, for example one region for size while another follows a physical therapist's plan.
 
 ---
 
@@ -162,7 +162,7 @@ The app suggests the next weight and reps for each exercise. The rules are edita
 
 ### 3.10 Rehab mode
 
-Rehab mode is off by default. Turn it on per plan, for example for an ACL recovery.
+Rehab mode is off by default. Turn it on per plan.
 
 **Plan setup**
 
