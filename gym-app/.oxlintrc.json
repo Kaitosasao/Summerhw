@@ -23,5 +23,5 @@
     "unicorn/consistent-function-scoping": "off",
     "jsx-a11y/prefer-tag-over-role": "off"
   },
-  "ignorePatterns": ["node_modules"]
+  "ignorePatterns": ["node_modules", "notes"]
 }
