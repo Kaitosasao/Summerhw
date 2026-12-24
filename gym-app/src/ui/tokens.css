@@ -1,0 +1,189 @@
+/*
+ * Colour carries meaning here, never decoration. The interface itself is chalk
+ * and graphite. Green = done or on target, amber = careful, red = stop,
+ * blue = measured data. The plate colours are the ones on real competition
+ * plates and are only used to draw plates.
+ *
+ * Text pairs are checked for contrast in tests/contrast.test.ts.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f1f2f2;
+  --surface: #ffffff;
+  --well: #e8eaea; /* inputs, quiet buttons, tracks */
+  --well-pressed: #dadddd;
+  --ink: #15171a;
+  --ink-2: #54595e; /* secondary text */
+  --ink-3: #7c8186; /* icons and placeholders only, never sentences */
+  --on-ink: #ffffff; /* text on an ink fill */
+  --line: #e0e2e3;
+  --line-strong: #c4c8ca;
+
+  --good: #0a7038;
+  --good-fill: #17924b;
+  --good-bg: #dcf2e4;
+  --caution: #825200;
+  --caution-fill: #eda100;
+  --caution-bg: #fdeecb;
+  --stop: #bd1f1f;
+  --stop-fill: #d13030;
+  --stop-bg: #fce3e1;
+  --data: #1a5fc0;
+  --data-fill: #257de0;
+  --data-bg: #e0ebfb;
+  --on-fill: #ffffff;
+
+  --scrim: rgb(12 14 16 / 45%);
+  --shadow: 0 8px 30px rgb(12 14 16 / 16%);
+
+  /* Competition plates, by kilograms */
+  --plate-25: #cf2a2e;
+  --plate-20: #1f5fc4;
+  --plate-15: #efb300;
+  --plate-10: #1f9a52;
+  --plate-5: #fbfbfa;
+  --plate-small: #34383c;
+  --plate-tiny: #a9afb4;
+  --plate-edge: rgb(0 0 0 / 28%);
+  --steel: #b3b8bc;
+  --steel-dark: #8d9398;
+
+  /* Charts. Slots are assigned in this order and never cycled. */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-full: 999px;
+
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 20px;
+  --gap-6: 24px;
+  --gap-8: 32px;
+  --gap-10: 40px;
+  /* Space between the screen edge and content */
+  --edge: 16px;
+
+  /* 1rem is 17px at the phone's default text size, see app/textSize.ts */
+  --text-micro: 0.6875rem;
+  --text-caption: 0.7647rem;
+  --text-small: 0.8824rem;
+  --text-body: 1rem;
+  --text-title: 1.2353rem;
+  --text-large: 1.6471rem;
+  --text-hero: 2.1176rem;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', 'Archivo Narrow', 'Arial Narrow', var(--font-ui);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar: 52px;
+  /* Set by useKeyboardInset while the phone's keyboard is up */
+  --keyboard: 0px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg: #0e1011;
+    --surface: #1a1c1e;
+    --well: #26292c;
+    --well-pressed: #33373b;
+    --ink: #f0f2f2;
+    --ink-2: #a9aeb3;
+    --ink-3: #767c82;
+    --on-ink: #111315;
+    --line: #2a2d30;
+    --line-strong: #44494d;
+
+    --good: #4fd486;
+    --good-fill: #1f9d55;
+    --good-bg: #14301f;
+    --caution: #f7bf4f;
+    --caution-fill: #eda100;
+    --caution-bg: #37290a;
+    --stop: #ff857b;
+    --stop-fill: #d33a3a;
+    --stop-bg: #3f1917;
+    --data: #7db4ff;
+    --data-fill: #338ced;
+    --data-bg: #132a47;
+
+    --scrim: rgb(0 0 0 / 62%);
+    --shadow: 0 8px 30px rgb(0 0 0 / 55%);
+
+    --plate-25: #d8363a;
+    --plate-20: #2f6fd8;
+    --plate-5: #eceeee;
+    --plate-small: #4b5055;
+    --plate-tiny: #8d9499;
+    --plate-edge: rgb(255 255 255 / 16%);
+    --steel: #8f959a;
+    --steel-dark: #6b7176;
+
+    --chart-1: #338ced;
+    --chart-2: #e76624;
+    --chart-3: #00a888;
+    --chart-grid: #303030;
+    --chart-axis: #474747;
+  }
+}
+
+/* The same values when dark is chosen in settings on a phone set to light. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0e1011;
+  --surface: #1a1c1e;
+  --well: #26292c;
+  --well-pressed: #33373b;
+  --ink: #f0f2f2;
+  --ink-2: #a9aeb3;
+  --ink-3: #767c82;
+  --on-ink: #111315;
+  --line: #2a2d30;
+  --line-strong: #44494d;
+
+  --good: #4fd486;
+  --good-fill: #1f9d55;
+  --good-bg: #14301f;
+  --caution: #f7bf4f;
+  --caution-fill: #eda100;
+  --caution-bg: #37290a;
+  --stop: #ff857b;
+  --stop-fill: #d33a3a;
+  --stop-bg: #3f1917;
+  --data: #7db4ff;
+  --data-fill: #338ced;
+  --data-bg: #132a47;
+
+  --scrim: rgb(0 0 0 / 62%);
+  --shadow: 0 8px 30px rgb(0 0 0 / 55%);
+
+  --plate-25: #d8363a;
+  --plate-20: #2f6fd8;
+  --plate-5: #eceeee;
+  --plate-small: #4b5055;
+  --plate-tiny: #8d9499;
+  --plate-edge: rgb(255 255 255 / 16%);
+  --steel: #8f959a;
+  --steel-dark: #6b7176;
+
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-grid: #303030;
+  --chart-axis: #474747;
+}

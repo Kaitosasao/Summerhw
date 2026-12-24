@@ -1,0 +1,119 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+  animation: fade 180ms ease-out;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(100% - var(--safe-top) - 28px);
+  margin: 0 auto;
+  border-radius: 22px 22px 0 0;
+  background: var(--bg);
+  /* Stays above the phone's keyboard while typing. */
+  padding-bottom: max(var(--safe-bottom), var(--keyboard));
+  animation: rise 260ms var(--ease);
+  transition: transform 200ms var(--ease);
+}
+
+.full .panel {
+  height: calc(100% - var(--safe-top) - 28px);
+}
+
+.dragging {
+  transition: none;
+}
+
+.head {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+  min-height: 60px;
+  padding: 14px 8px 4px 20px;
+  touch-action: none;
+}
+
+.headSmall {
+  min-height: 22px;
+  padding-top: 8px;
+}
+
+.grabber {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+
+.title {
+  font-size: 1.1765rem;
+  font-weight: 650;
+}
+
+.title:focus-visible {
+  outline: none;
+}
+
+.close {
+  color: var(--ink-2);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-4);
+  padding: var(--gap-1) var(--edge) var(--gap-5);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  padding: var(--gap-3) var(--edge);
+  border-top: 1px solid var(--line);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
