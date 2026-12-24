@@ -28,6 +28,8 @@ export type { Choice } from './choices';
 export { EmptyState, Notice, ProgressBar, RangeBar, Stat, StatRow, Tag } from './feedback';
 export type { NoticeTone } from './feedback';
 export { PlateGuide, WeekBarbell, groupPlates } from './Barbell';
+export { PickFileButton, SaveFileButton, formatBytes } from './files';
+export { MusclePicker } from './MusclePicker';
 export { useBlobUrl, useDelayed, useNow, useToday } from './hooks';
 export { cx } from './cx';
 export { Link, goBack, navigate, useParams, useQueryState } from '@/app/router';

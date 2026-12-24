@@ -1,0 +1,9 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  /* Shrinks while the keyboard is up, so nothing ends up behind it. */
+  height: calc(100vh - var(--keyboard));
+  height: calc(100dvh - var(--keyboard));
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  overflow: hidden;
+}
