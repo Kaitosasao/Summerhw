@@ -1,5 +1,6 @@
 export { BarChart } from './BarChart';
 export { BodyMap } from './BodyMap';
+export { HeartChart } from './HeartChart';
 export { LineChart } from './LineChart';
 export { Sparkline } from './Sparkline';
 export type {

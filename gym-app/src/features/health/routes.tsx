@@ -1,14 +1,8 @@
 import type { RouteDefinition } from '@/app/router';
-import { EmptyState } from '@/ui/feedback';
-import { Screen } from '@/ui/Screen';
+import { ConnectScreen } from './ConnectScreen';
+import { HealthScreen } from './HealthScreen';
 
 export const healthRoutes: RouteDefinition[] = [
-  {
-    pattern: '/health',
-    screen: () => (
-      <Screen title="Fitbit data" back="/settings">
-        <EmptyState title="Being built" />
-      </Screen>
-    ),
-  },
+  { pattern: '/health', screen: () => <HealthScreen /> },
+  { pattern: '/health/connect', screen: () => <ConnectScreen /> },
 ];
