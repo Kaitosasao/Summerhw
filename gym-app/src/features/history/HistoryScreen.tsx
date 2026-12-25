@@ -88,7 +88,7 @@ export function HistoryScreen() {
                 title={w.name}
                 detail={
                   <>
-                    {formatDay(w.day)} · {formatMinutes(workoutMinutes(w))} · {countDoneSets(w)} sets
+                    {formatDay(w.day)} · {formatMinutes(workoutMinutes(w))} · {countDoneSets(w)} {countDoneSets(w) === 1 ? 'set' : 'sets'}
                     <br />
                     {w.entries.map((e) => exerciseOr(exercises, e.exerciseId).name.replace(/ \(.*\)$/, '')).join(', ')}
                   </>

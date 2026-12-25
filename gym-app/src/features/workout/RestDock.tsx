@@ -79,7 +79,7 @@ export function RestDock({ workout, log }: { workout: Workout; log: Log }) {
   };
 
   return (
-    <div className={styles.dock}>
+    <div className={styles.dock} data-dock>
       {showRest && (
         <>
           <div className={styles.restRow}>

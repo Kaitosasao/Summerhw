@@ -1,7 +1,7 @@
 import { ClipboardCheck, FileText, History, MoreHorizontal, Pencil, Play, Plus, Ruler } from 'lucide-react';
 import { LineChart } from '@/charts';
 import { changePlan, deletePlan } from '@/data/rehab';
-import { useCheckIns, useExercises, usePlans, useSettings, useWorkouts } from '@/data/stores';
+import { useCheckIns, useExercises, useFlags, usePlans, useSettings, useWorkouts } from '@/data/stores';
 import { addDays, daysBetween, dayKey, formatDay, startOfWeek } from '@/domain/dates';
 import { exerciseOr } from '@/domain/exercises';
 import { newId } from '@/domain/ids';
@@ -41,7 +41,7 @@ export function RehabScreen() {
 }
 
 async function removePlan(plan: RehabPlan) {
-  if (!(await confirm({ title: 'Delete this plan?', body: `“${plan.injury}” with all its limits, check-ins, measurements and history. This can’t be undone. ${plan.status === 'active' ? 'Its limits stop applying too: check with your clinician first.' : ''}`, action: 'Delete plan', danger: true }))) return;
+  if (!(await confirm({ title: 'Delete this plan?', body: `“${plan.injury}” with all its limits, check-ins, measurements and history. This can’t be undone.`, action: 'Delete plan', danger: true }))) return;
   if (!(await confirm({ title: 'Really delete it?', action: 'Delete for good', cancel: 'Keep it', danger: true }))) return;
   await attempt('Couldn’t delete the plan.', async () => {
     await deletePlan(plan.id);
@@ -77,6 +77,9 @@ function ActivePlan({ plan }: { plan: RehabPlan }) {
   const nameOf = (id: string) => exerciseOr(exercises, id).name;
   const mine = (checkIns ?? []).filter((c) => c.planId === plan.id);
   const done = mine.find((c) => c.day === today);
+  const flags = useFlags();
+  const warned = (flags ?? []).some((f) => f.planId === plan.id && f.handledAt === null);
+  const sore = phase !== null && (done?.pain ?? 0) >= phase.painStop;
   const pain = mine.filter((c) => c.pain !== null && c.day >= addDays(today, -60)).map((c) => ({ day: c.day, value: c.pain as number, detail: c.note || undefined }));
   const review = plan.nextReviewDay === null ? null : daysBetween(today, plan.nextReviewDay);
   const week = startOfWeek(today, weekStartsOn);
@@ -118,7 +121,6 @@ function ActivePlan({ plan }: { plan: RehabPlan }) {
               { label: 'Change details', icon: <Pencil size={20} />, onSelect: () => navigate(`/rehab/plans/${plan.id}`) },
               { label: 'Pause plan', detail: 'Its limits stop applying', onSelect: () => void setStatus('paused') },
               { label: 'Finish plan', detail: 'Your clinician says you’re done', onSelect: () => void setStatus('completed') },
-              { label: 'Delete plan', danger: true, onSelect: () => void removePlan(plan) },
             ]}
           />
         }
@@ -151,7 +153,8 @@ function ActivePlan({ plan }: { plan: RehabPlan }) {
               <Row key={p.id} to={`/exercises/${p.exerciseId}`} title={describePrescription({ ...p, perWeek: null }, nameOf(p.exerciseId), units)} detail={p.perWeek === null ? undefined : `${timesDone(p.exerciseId)} of ${p.perWeek} days this week`} noChevron />
             ))}
           </List>
-          <Button full variant="primary" icon={<Play size={18} aria-hidden />} disabled={phase.approvedOn === null} onClick={train}>Start rehab workout</Button>
+          <Button full variant="primary" icon={<Play size={18} aria-hidden />} disabled={phase.approvedOn === null || warned || sore} onClick={train}>Start rehab workout</Button>
+          {(warned || sore) && <p className={styles.quiet}>{warned ? 'Contact your care team about the warning at the top first.' : `Not today: your pain is at or over ${phase.painStop}, where your plan says to stop.`}</p>}
         </Section>
       )}
       {pain.length > 1 && phase && (

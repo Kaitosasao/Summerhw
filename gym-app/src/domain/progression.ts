@@ -178,7 +178,7 @@ export function suggestNext(input: ProgressionInput): Suggestion {
   };
 
   if (exercise.metric === 'cardio') {
-    if (!last) return make('first', 'First time here. Go at an easy pace and note how it felt.');
+    if (!last) return make('first', 'Go at an easy pace and note how it felt.');
     const set = last.sets[0];
     return make('repeat', `Last time (${when}) is filled in.`, { seconds: set?.seconds ?? null });
   }
@@ -189,10 +189,10 @@ export function suggestNext(input: ProgressionInput): Suggestion {
   if (!last) {
     const ask =
       exercise.metric === 'reps'
-        ? 'First time here. Do what you can with good form and log it.'
+        ? 'Do what you can with good form and log it.'
         : goalReps !== null
-          ? `First time here. Pick a weight you could lift about ${goalReps + 2} times.`
-          : 'First time here. Start light and log what you do.';
+          ? `Pick a weight you could lift about ${goalReps + 2} times.`
+          : 'Start light and log what you do.';
     return capped(make('first', ask, { reps: goalReps }));
   }
 
@@ -328,7 +328,7 @@ function suggestTime(
   when: string,
 ): Suggestion {
   const goal = target.seconds;
-  if (!last) return make('first', 'First time here. Stop when your form slips.', { seconds: goal });
+  if (!last) return make('first', 'Stop when your form slips.', { seconds: goal });
   const held = last.sets.map((s) => s.seconds ?? 0);
   const shortest = Math.min(...held);
   const did = held.map(formatClock).join(', ');
