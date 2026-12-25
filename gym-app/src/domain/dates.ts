@@ -112,6 +112,10 @@ export function relativeDay(day: DayKey, today: DayKey = dayKey()): string {
   return formatDay(day, day.slice(0, 4) === today.slice(0, 4) ? 'medium' : 'numeric');
 }
 
+export function relativeDayInText(day: DayKey, today: DayKey = dayKey()): string {
+  return relativeDay(day, today).replace(/^(Today|Yesterday)$/, (w) => w.toLowerCase());
+}
+
 export function formatMonth(month: string): string {
   return fmt({ month: 'long', year: 'numeric' }).format(dayToDate(`${month}-15`));
 }

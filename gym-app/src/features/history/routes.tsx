@@ -1,14 +1,8 @@
 import type { RouteDefinition } from '@/app/router';
-import { EmptyState } from '@/ui/feedback';
-import { Screen } from '@/ui/Screen';
+import { HistoryScreen } from './HistoryScreen';
+import { WorkoutDetail } from './WorkoutDetail';
 
 export const historyRoutes: RouteDefinition[] = [
-  {
-    pattern: '/history',
-    screen: () => (
-      <Screen title="History">
-        <EmptyState title="Being built" />
-      </Screen>
-    ),
-  },
+  { pattern: '/history', screen: () => <HistoryScreen /> },
+  { pattern: '/history/:id', screen: ({ id = '' }) => <WorkoutDetail id={id} /> },
 ];

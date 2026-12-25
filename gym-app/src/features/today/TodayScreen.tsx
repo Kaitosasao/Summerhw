@@ -2,7 +2,7 @@ import { ChevronDown, ClipboardList, Dumbbell, HardDriveDownload, Play, Plus, Se
 import { useMemo, useState } from 'react';
 import { useActiveWorkout, useExercises, useGoals, useMeasurements, useRoutines, useSettings, useWorkouts } from '@/data/stores';
 import { exercisesFor, musclesToWorkOn } from '@/domain/attention';
-import { dayKey, daysBetween, formatDay, relativeDay, startOfWeek, weekdayOf } from '@/domain/dates';
+import { dayKey, daysBetween, formatDay, relativeDayInText, startOfWeek, weekdayOf } from '@/domain/dates';
 import { describeTarget } from '@/domain/describe';
 import { exerciseOr } from '@/domain/exercises';
 import { MUSCLE_NAMES } from '@/domain/muscles';
@@ -159,7 +159,7 @@ function NextUp({
     <Card>
       <p className={styles.quiet}>
         {when}
-        {last && ` · last done ${relativeDay(last.day).toLowerCase()}`}
+        {last && ` · last done ${relativeDayInText(last.day)}`}
       </p>
       <h2 className={styles.nextName}>{routine.name}</h2>
       <ul className={styles.items}>

@@ -1,14 +1,11 @@
 import type { RouteDefinition } from '@/app/router';
-import { EmptyState } from '@/ui/feedback';
-import { Screen } from '@/ui/Screen';
+import { ExerciseEditor } from './ExerciseEditor';
+import { ExerciseScreen } from './ExerciseScreen';
+import { ExercisesScreen } from './ExercisesScreen';
 
 export const exerciseRoutes: RouteDefinition[] = [
-  {
-    pattern: '/exercises',
-    screen: () => (
-      <Screen title="Exercises" back="/routines">
-        <EmptyState title="Being built" />
-      </Screen>
-    ),
-  },
+  { pattern: '/exercises', screen: () => <ExercisesScreen /> },
+  { pattern: '/exercises/new', screen: () => <ExerciseEditor id={null} />, bare: true },
+  { pattern: '/exercises/:id', screen: ({ id = '' }) => <ExerciseScreen id={id} /> },
+  { pattern: '/exercises/:id/edit', screen: ({ id = '' }) => <ExerciseEditor id={id} />, bare: true },
 ];

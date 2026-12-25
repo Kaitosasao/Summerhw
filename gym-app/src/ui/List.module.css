@@ -4,6 +4,9 @@
 }
 
 .padded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
   padding: var(--gap-4);
 }
 

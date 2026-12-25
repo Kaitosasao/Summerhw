@@ -14,7 +14,7 @@ import { withUnits } from '@/domain/settings';
 import { MUSCLES, type GoalType, type Region } from '@/domain/types';
 import { DISCLAIMER } from '@/features/rehab/Disclaimer';
 import { PROGRAMS } from '@/library/programs';
-import { attempt, Button, Checkbox, IconButton, OptionCards, Screen, Segmented, Select, Switch, WeekBarbell } from '@/ui';
+import { attempt, Button, Card, Checkbox, IconButton, OptionCards, Screen, Segmented, Select, Switch, WeekBarbell } from '@/ui';
 import styles from './Welcome.module.css';
 
 const STEPS = ['hello', 'units', 'goals', 'program'] as const;
@@ -178,7 +178,7 @@ export function Welcome() {
               hint={GOAL_DEFAULTS[goals[region]].description}
             />
           ))}
-          <Switch
+          <Card><Switch
             label="I’m recovering from an injury or surgery"
             detail="Adds a rehab plan with the limits your clinician gave you. The app then never suggests going past them."
             checked={rehab}
@@ -193,7 +193,7 @@ export function Welcome() {
                 );
               }
             }}
-          />
+          /></Card>
           <p className={styles.hint}>You can fine-tune every single muscle later under Progress.</p>
         </>
       )}
