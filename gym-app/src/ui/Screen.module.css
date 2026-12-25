@@ -3,7 +3,7 @@
   z-index: 2;
   flex: none;
   display: grid;
-  grid-template-columns: minmax(52px, 1fr) minmax(0, auto) minmax(52px, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   min-height: calc(48px + var(--safe-top));
   padding: var(--safe-top) 6px 0;

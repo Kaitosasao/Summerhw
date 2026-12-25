@@ -3,17 +3,14 @@
 Read this first when picking the work back up. Branch: `claude/intelligent-rubin-mprrq7`.
 
 ## State
-- Pushed: data layer, app frame (tabs, install screen, updates, sound, wake lock), build config with offline service worker, made-up sample data (`tools/`), shared wording helpers (`src/domain/describe.ts` with tests), file save/pick and muscle picker (`src/ui/files.tsx`, `MusclePicker.tsx`).
-- Not written yet: the exercise library. `src/library/` is empty. The library agent was stopped before it wrote anything, so it has to be written again. Until it exists, `tsc` and the data tests fail on the missing module.
-- Not yet run: a build, a browser test, any real-device check.
+- Every feature is built: workouts, routines, programs, 267 exercises, history, progress, goals, body measurements and photos, rehab, Fitbit data through Google Health, backup, import.
+- `../docs` holds the built app (`npm run build` from `gym-app/`). GitHub Pages is not on yet; the user has to do that by hand.
+- Tried in a browser: every main flow, with sample data, and the whole Google sign-in and sync against a pretend Google.
+- Never tried: a real iPhone, a real Google account, a real Strong or Hevy export.
 
-## Next steps, in order
-1. Write `src/library/exercises.ts` (exports `LIBRARY`, `LIBRARY_BY_ID`; 150–190 exercises of the `LibraryExercise` type in `src/domain/types.ts`; use `gym-app/notes/names-strong.txt` and `names-hevy.txt` for aliases), `src/library/programs.ts` (`PROGRAMS`, five starter programs), and `src/library/search.ts` (`searchExercises`, `matchExerciseName`). Add a small test file. Commit as soon as `npm run check` passes.
-2. Write the remaining app shell: `routes.tsx` for each feature already has stubs; replace them as the screens get built.
-3. Build the workout screen, Today and welcome steps (task #7): number pad, rest dock, set rows, suggestions, rehab stops, summary, edit mode.
-4. Write `DECISIONS.md`, `README.md` (simple set-up steps: turn on GitHub Pages from the branch, open in Safari, Add to Home Screen first), and third-party licences.
-5. Feature screens (routines, history, progress, body, rehab, Google Health sync, backup and import). Research and decisions are in `gym-app/notes/`: start with `design.md`, then `ios-facts.md`, `import-formats.md`, `google-health.md`, `evidence.md`. `agents.md` has rules for helper agents, if any are used.
-6. Verify: `npm run check`, `npm run build` into `../docs`, Playwright run in Chromium and WebKit, independent review, fixes.
+## Next steps
+1. Fix whatever the user finds on the real phone. Things to check there: data kept after a restart, backup file reaches Files and restores, no gap after the keyboard closes, beep over music, photo the right way up, Google sign-in returns to the app.
+2. After any change: `npm run check`, `npm run build`, commit `gym-app` and `docs` together.
 
 ## Commands
 - Types: `npx tsc --noEmit` (from `gym-app/`)
@@ -23,7 +20,7 @@ Read this first when picking the work back up. Branch: `claude/intelligent-rubin
 
 ## Things not to forget
 - The public repo must hold nothing personal. No names, no health details in code, commits, or briefs.
-- Don't touch `../docs` until the build is verified; it's what GitHub Pages publishes.
+- `../docs` is what GitHub Pages publishes: only commit a build that was tried.
 - Old health wording from an early spec commit (e63351d) remains in git history. Erasing it needs a force-push, which needs the user's approval first.
 - The user can't enable GitHub Pages from here; they do it by hand (Settings → Pages → branch, folder `/docs`).
 - Google sign-in is untested: it needs the user's own Google Cloud client ID. Say so in the report.

@@ -110,6 +110,14 @@
   gap: 5px;
 }
 
+@media (max-width: 350px) {
+  .columns,
+  .row {
+    grid-template-columns: 26px minmax(0, 1fr) 58px 48px 44px;
+    gap: 4px;
+  }
+}
+
 .columns {
   padding-top: 4px;
   color: var(--ink-2);
@@ -148,9 +156,9 @@
   overflow: hidden;
   text-align: center;
   text-overflow: ellipsis;
-  white-space: nowrap;
   color: var(--ink-2);
   font-size: var(--text-small);
+  line-height: 1.2;
 }
 
 .cell {
