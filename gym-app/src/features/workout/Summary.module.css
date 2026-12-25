@@ -1,0 +1,36 @@
+.barTitle {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-2);
+  padding: var(--gap-3) 0 var(--gap-1);
+  text-align: center;
+}
+
+.hero svg {
+  color: var(--good);
+}
+
+.hero p {
+  font-size: var(--text-hero);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.muscles {
+  margin-top: var(--gap-3);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.when {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--gap-3);
+}
