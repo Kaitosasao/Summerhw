@@ -112,6 +112,11 @@
   border-top: 1px solid var(--line);
 }
 
+/* The content can decide there's nothing to show right now. */
+.footer:empty {
+  display: none;
+}
+
 .footer > * {
   max-width: 680px;
   margin-inline: auto;

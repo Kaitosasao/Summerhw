@@ -1,0 +1,57 @@
+.week {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-2);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.week b {
+  color: var(--ink);
+}
+
+.nextName {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-size: var(--text-large);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.quiet {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: var(--gap-3);
+}
+
+.items li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-3);
+}
+
+.items span:last-child {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  margin-top: var(--gap-4);
+}
+
+.ideas {
+  display: block;
+  margin-top: 2px;
+}
