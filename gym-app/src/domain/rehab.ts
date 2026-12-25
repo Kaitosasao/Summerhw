@@ -1,4 +1,4 @@
-import { RISING_PAIN_DAYS } from './defaults';
+import { PAIN_STOP_DEFAULT, RISING_PAIN_DAYS } from './defaults';
 import { addDays } from './dates';
 import { helperMuscles, mainMuscle, directMuscles, MUSCLE_NAMES } from './muscles';
 import type {
@@ -220,6 +220,57 @@ export function isHeavierPrescription(
     more(before.seconds, after.seconds) ||
     more(before.perWeek, after.perWeek)
   );
+}
+
+/**
+ * Everything in a changed plan that lets the user do more than before, in plain
+ * words. Not empty = save it only after the user confirms their clinician
+ * agreed. Every change to a plan goes through this one check.
+ */
+export function planLoosenings(before: RehabPlan, after: RehabPlan): string[] {
+  const out: string[] = [];
+  if (before.status !== 'active') return out;
+  if (after.status !== 'active') return ['None of this plan’s limits apply any more.'];
+  if (before.muscles.some((m) => !after.muscles.includes(m))) {
+    out.push('The app stops holding back on some muscles.');
+  }
+  const was = currentPhase(before);
+  const now = currentPhase(after);
+  if (!was) return out;
+  if (!now) return [...out, 'There are no limits left.'];
+  if (was.id !== now.id) {
+    return [...out, `The limits of “${now.name}” replace those of “${was.name}”.`];
+  }
+  if (now.painStop > was.painStop) out.push(`Pain may go higher before you stop: ${now.painStop} instead of ${was.painStop}.`);
+  if (now.selfProgress && !was.selfProgress) out.push('The app may suggest more weight again.');
+  if (now.approvedOn !== null && was.approvedOn === null) out.push('The exercises in this phase start to count as prescribed.');
+  if (was.limits.some((l) => isLoosening(l, now.limits.find((x) => x.id === l.id) ?? null))) {
+    out.push('A limit gets looser or goes away.');
+  }
+  if (
+    now.approvedOn !== null &&
+    now.prescriptions.some((p) => isHeavierPrescription(was.prescriptions.find((x) => x.id === p.id) ?? null, p))
+  ) {
+    out.push('You’ll do more than what was prescribed before.');
+  }
+  return out;
+}
+
+/** A new phase starts from the limits of the one before, and unapproved. */
+export function followingPhase(plan: RehabPlan, newId: () => Id): RehabPhase {
+  const last = plan.phases.at(-1);
+  return {
+    id: newId(),
+    name: `Phase ${plan.phases.length + 1}`,
+    startDay: null,
+    endDay: null,
+    approvedOn: null,
+    painStop: last?.painStop ?? PAIN_STOP_DEFAULT,
+    selfProgress: false,
+    note: '',
+    limits: (last?.limits ?? []).map((l) => ({ ...l, id: newId() })),
+    prescriptions: (last?.prescriptions ?? []).map((p) => ({ ...p, id: newId() })),
+  };
 }
 
 export const LIMIT_NAMES: Record<RehabLimit['type'], string> = {

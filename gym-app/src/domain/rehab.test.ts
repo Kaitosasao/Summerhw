@@ -12,7 +12,10 @@ import {
   redFlags,
   rulesForExercise,
   symmetryPercent,
+  planLoosenings,
+  followingPhase,
 } from './rehab';
+import { rehabSummary, summaryCsv, summaryHtml } from './rehabSummary';
 import type { RehabLimit, RehabPrescription } from './types';
 
 const limit = (over: Partial<RehabLimit> = {}): RehabLimit => ({
@@ -204,5 +207,68 @@ describe('descriptions and symmetry', () => {
     expect(symmetryPercent({ left: 72, right: null }, 'left')).toBeNull();
     expect(symmetryPercent({ left: 72, right: 0 }, 'left')).toBeNull();
     expect(symmetryPercent({ left: 72, right: 90 }, null)).toBeNull();
+  });
+});
+
+describe('changes to a whole plan', () => {
+  const limit = (over = {}) => ({ id: 'l1', type: 'maxLoad' as const, exerciseId: 'x', muscle: null, value: 40, note: '', createdAt: 0, ...over });
+  const pre = (over = {}) => ({ id: 'p1', exerciseId: 'x', sets: 3, repMin: 8, repMax: 10, seconds: null, loadKg: 20, restSec: null, perWeek: 3, note: '', source: 'clinician' as const, ...over });
+  const one = phase({ id: 'a', limits: [limit()], prescriptions: [pre()] });
+  const two = phase({ id: 'b', approvedOn: null });
+  const before = plan({ muscles: ['quads', 'calves'], phases: [one, two], currentPhaseId: 'a' });
+  const withPhase = (over: Partial<typeof one>) => ({ ...before, phases: [{ ...one, ...over }, two] });
+  const n = (after: typeof before) => planLoosenings(before, after).length;
+
+  it('lets stricter and neutral changes through', () => {
+    expect(n(before)).toBe(0);
+    expect(n(withPhase({ painStop: 3, name: 'New name', note: 'x' }))).toBe(0);
+    expect(n(withPhase({ limits: [limit({ value: 30 }), limit({ id: 'l2' })] }))).toBe(0);
+    expect(n(withPhase({ prescriptions: [pre({ loadKg: 15 })] }))).toBe(0);
+    expect(n(withPhase({ prescriptions: [] }))).toBe(0);
+    expect(n({ ...before, muscles: ['quads', 'calves', 'glutes'] })).toBe(0);
+  });
+
+  it('catches everything that allows more', () => {
+    expect(n({ ...before, status: 'paused' })).toBe(1);
+    expect(n({ ...before, status: 'completed' })).toBe(1);
+    expect(n({ ...before, muscles: ['quads'] })).toBe(1);
+    expect(n({ ...before, currentPhaseId: 'b' })).toBe(1);
+    expect(n({ ...before, phases: [two] })).toBe(1);
+    expect(n({ ...before, phases: [] })).toBe(1);
+    expect(n(withPhase({ painStop: 6 }))).toBe(1);
+    expect(n(withPhase({ selfProgress: true }))).toBe(1);
+    expect(n(withPhase({ limits: [] }))).toBe(1);
+    expect(n(withPhase({ limits: [limit({ value: 50 })] }))).toBe(1);
+    expect(n(withPhase({ prescriptions: [pre({ loadKg: 25 })] }))).toBe(1);
+    expect(n(withPhase({ prescriptions: [pre(), pre({ id: 'p2' })] }))).toBe(1);
+  });
+
+  it('asks for approval once, and not about a plan that isn’t active', () => {
+    const open = plan({ phases: [phase({ id: 'a', approvedOn: null, prescriptions: [pre()] })], currentPhaseId: 'a' });
+    const approved = { ...open, phases: [{ ...open.phases[0]!, approvedOn: '2026-02-01' }] };
+    expect(planLoosenings(open, approved)).toHaveLength(1);
+    // Not in force yet, so typing in exercises is free.
+    expect(planLoosenings(open, { ...open, phases: [{ ...open.phases[0]!, prescriptions: [pre({ loadKg: 99 })] }] })).toEqual([]);
+    expect(planLoosenings({ ...before, status: 'paused' }, { ...before, status: 'active' })).toEqual([]);
+  });
+
+  it('starts a new phase unapproved, with the same limits', () => {
+    let i = 0;
+    const next = followingPhase({ ...before, phases: [phase({ selfProgress: true, painStop: 3, limits: [limit()] })] }, () => `n${i++}`);
+    expect(next).toMatchObject({ name: 'Phase 2', approvedOn: null, selfProgress: false, painStop: 3 });
+    expect(next.limits[0]).toMatchObject({ value: 40 });
+    expect(next.limits[0]!.id).not.toBe('l1');
+  });
+});
+
+describe('summary for the clinician', () => {
+  it('escapes what the user typed and leaves empty parts out', () => {
+    const p = plan({ injury: '<b>Knee</b>' });
+    const sections = rehabSummary({ plan: p, checkIns: [checkIn('2026-02-01', { pain: 3 })], flags: [], milestones: [], reviews: [], audit: [] }, (x) => x, 'metric', '2026-01-01');
+    expect(sections.map((s) => s.title)).toEqual(['<b>Knee</b>', 'Current phase: Phase 1', 'Check-ins since Jan 1, 2026']);
+    const html = summaryHtml(sections, '2026-02-02');
+    expect(html).not.toContain('<b>Knee');
+    expect(html).toContain('&lt;b&gt;Knee');
+    expect(summaryCsv(sections)).toContain('3');
   });
 });
