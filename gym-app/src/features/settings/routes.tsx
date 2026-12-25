@@ -1,14 +1,12 @@
 import type { RouteDefinition } from '@/app/router';
-import { EmptyState } from '@/ui/feedback';
-import { Screen } from '@/ui/Screen';
+import { AboutScreen } from './AboutScreen';
+import { BackupScreen } from './BackupScreen';
+import { ImportScreen } from './ImportScreen';
+import { SettingsScreen } from './SettingsScreen';
 
 export const settingsRoutes: RouteDefinition[] = [
-  {
-    pattern: '/settings',
-    screen: () => (
-      <Screen title="Settings" back="/">
-        <EmptyState title="Being built" />
-      </Screen>
-    ),
-  },
+  { pattern: '/settings', screen: () => <SettingsScreen /> },
+  { pattern: '/settings/backup', screen: () => <BackupScreen /> },
+  { pattern: '/settings/import', screen: () => <ImportScreen /> },
+  { pattern: '/settings/about', screen: () => <AboutScreen /> },
 ];

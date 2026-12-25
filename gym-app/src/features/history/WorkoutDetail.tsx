@@ -131,15 +131,15 @@ function Detail({ workout, workouts }: { workout: Workout; workouts: Workout[] }
                         <Flame size={14} aria-hidden /> {RECORD_NAMES[best]}
                       </span>
                     )}
-                    {set.limitWarnings.map((w) => (
-                      <span key={w} className={styles.warning}>
-                        <TriangleAlert size={14} aria-hidden /> {w}
-                      </span>
-                    ))}
                   </li>
                 );
               })}
             </ol>
+            {[...new Set(entry.sets.flatMap((s) => s.limitWarnings))].map((w) => (
+              <p key={w} className={styles.warning}>
+                <TriangleAlert size={14} aria-hidden /> {w}
+              </p>
+            ))}
           </Card>
         );
       })}
