@@ -1,0 +1,53 @@
+.plate {
+  stroke: var(--plate-edge);
+  stroke-width: 1;
+}
+
+.guide {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  min-width: 0;
+}
+
+.end {
+  flex: none;
+  max-width: 45%;
+}
+
+.guideText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-small);
+  font-weight: 550;
+}
+
+.missing {
+  color: var(--caution);
+  font-size: var(--text-caption);
+}
+
+.week {
+  width: 100%;
+  height: auto;
+}
+
+.loaded {
+  stroke: var(--plate-edge);
+  stroke-width: 1;
+  animation: slide 420ms var(--ease) backwards;
+}
+
+.ghost {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}

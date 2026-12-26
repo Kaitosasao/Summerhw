@@ -1,0 +1,247 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  padding: 0 2px;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.hint {
+  padding: 0 2px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+
+.error {
+  color: var(--stop);
+  font-weight: 550;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-m);
+  background: var(--well);
+}
+
+.box:focus-within,
+.area:focus,
+.select:focus,
+.native:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.boxIcon {
+  display: flex;
+  padding-left: 12px;
+  color: var(--ink-2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder,
+.area::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.unit {
+  flex: none;
+  padding-right: 14px;
+  color: var(--ink-2);
+}
+
+.area {
+  padding: 11px 12px;
+  line-height: 1.4;
+  resize: none;
+  field-sizing: content;
+  max-height: 40vh;
+}
+
+.select,
+.native {
+  padding: 8px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.select {
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ink-2) 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 14px) 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+/* iPhone centres dates by default */
+.native::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-4);
+  min-height: 52px;
+  padding: 9px var(--gap-4);
+  cursor: pointer;
+}
+
+.off {
+  opacity: 0.45;
+}
+
+.switchText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.switchDetail {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.track {
+  flex: none;
+  width: 50px;
+  height: 30px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background: var(--ink-3);
+  transition: background-color 160ms;
+}
+
+.thumb {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 180ms var(--ease);
+}
+
+.switchRow input:checked + .track {
+  background: var(--good-fill);
+}
+
+.switchRow input:checked + .track .thumb {
+  transform: translateX(20px);
+}
+
+.switchRow input:focus-visible + .track {
+  outline: 2.5px solid var(--data-fill);
+  outline-offset: 2px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-3);
+  min-height: 44px;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+
+.check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: -1px 0 0;
+  accent-color: var(--ink);
+}
+
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(44px, auto) 44px;
+  align-items: center;
+  border-radius: var(--radius-m);
+  background: var(--well);
+}
+
+.stepper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: var(--radius-m);
+}
+
+.stepper button:active:not(:disabled) {
+  background: var(--well-pressed);
+}
+
+.stepper button:disabled {
+  opacity: 0.3;
+}
+
+.stepper output {
+  text-align: center;
+  font-weight: 600;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.scaleItem {
+  height: 46px;
+  border-radius: 9px;
+  background: var(--well);
+  text-align: center;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.scaleItem:active {
+  background: var(--well-pressed);
+}
+
+.scaleItem[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.scaleEnds {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}

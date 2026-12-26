@@ -1,0 +1,7 @@
+.body {
+  color: var(--ink-2);
+}
+
+.body p + p {
+  margin-top: var(--gap-2);
+}

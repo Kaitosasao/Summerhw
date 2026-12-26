@@ -1,0 +1,42 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-4);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-3);
+  align-items: end;
+}
+
+.quiet {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  margin: 0;
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+}
+
+.copy code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-s);
+  background: var(--well);
+  font-size: var(--text-caption);
+  overflow-wrap: anywhere;
+}

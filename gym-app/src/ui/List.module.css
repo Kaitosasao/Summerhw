@@ -1,0 +1,136 @@
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+}
+
+.padded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  padding: var(--gap-4);
+}
+
+.list {
+  overflow: hidden;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-3);
+  padding: 0 4px;
+}
+
+.sectionTitle {
+  font-size: 1.0588rem;
+  font-weight: 650;
+}
+
+.sectionLink {
+  position: relative;
+  flex: none;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.sectionLink::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+
+.sectionHint {
+  padding: 0 4px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.item + .item::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto var(--gap-4);
+  height: 1px;
+  background: var(--line);
+}
+
+.row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  min-height: 52px;
+  padding: 9px var(--gap-4);
+  text-decoration: none;
+}
+
+.tappable:active {
+  background: var(--well);
+}
+
+.tappable:disabled {
+  opacity: 0.45;
+}
+
+.icon {
+  flex: none;
+  display: flex;
+  color: var(--ink-2);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.danger {
+  color: var(--stop);
+}
+
+.detail {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  flex: none;
+  max-width: 50%;
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.chevron {
+  flex: none;
+  color: var(--ink-3);
+  margin-right: -4px;
+}
+
+.trailing {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-right: var(--gap-2);
+}

@@ -1,0 +1,144 @@
+.segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-m);
+  background: var(--well);
+}
+
+.segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 140ms;
+}
+
+.segment[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+:global([data-theme='dark']) .segment[aria-pressed='true'] {
+  background: var(--well-pressed);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .segment[aria-pressed='true'] {
+    background: var(--well-pressed);
+  }
+}
+
+.chips {
+  display: flex;
+  gap: var(--gap-2);
+  margin: 0 calc(var(--edge) * -1);
+  padding: 2px var(--edge);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.wrap {
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.chip {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--well);
+  font-size: var(--text-small);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.chip:active {
+  background: var(--well-pressed);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+}
+
+.optionCard {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  min-height: 60px;
+  padding: 11px var(--gap-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.optionCard[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+
+.optionIcon {
+  flex: none;
+  display: flex;
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.optionTitle {
+  font-weight: 600;
+}
+
+.optionDetail {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink-3);
+  border-radius: 50%;
+}
+
+.optionCard[aria-pressed='true'] .radio {
+  border: 7px solid var(--ink);
+}

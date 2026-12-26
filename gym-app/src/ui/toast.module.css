@@ -1,0 +1,65 @@
+/* Always dark, like a scoreboard, so the record lights read in both themes. */
+.host {
+  position: fixed;
+  inset: auto 0 calc(var(--safe-bottom) + var(--tabbar) + 14px);
+  z-index: 100;
+  width: auto;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+/* During rest the bottom holds the timer and rating buttons, so messages go to the top. */
+:global(body:has([data-dock])) .host {
+  inset: calc(var(--safe-top) + 54px) 0 auto;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  max-width: 460px;
+  min-height: 50px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  border-radius: 15px;
+  background: #1b1e21;
+  color: #f5f6f6;
+  box-shadow: var(--shadow), 0 0 0 1px rgb(255 255 255 / 9%);
+  pointer-events: auto;
+  animation: up 220ms var(--ease);
+}
+
+.toast > svg {
+  flex: none;
+}
+
+.error {
+  background: #a51f1f;
+}
+
+.message {
+  flex: 1;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.action {
+  flex: none;
+  margin: -10px -8px;
+  padding: 14px 10px;
+  color: #fff;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

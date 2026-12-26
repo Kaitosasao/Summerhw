@@ -1,0 +1,130 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-2);
+  border-radius: var(--radius-m);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 120ms,
+    transform 120ms var(--ease),
+    opacity 120ms;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+.button[aria-busy='true'] {
+  opacity: 0.75;
+}
+
+.label {
+  min-width: 0;
+}
+
+.l {
+  min-height: 54px;
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-size: 1.0588rem;
+}
+
+.m {
+  min-height: 46px;
+  padding: 8px 16px;
+}
+
+.s {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: var(--text-small);
+}
+
+/* Small buttons still get a finger-sized target. */
+.s::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+.full {
+  width: 100%;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.secondary {
+  background: var(--well);
+}
+
+.secondary:active:not(:disabled) {
+  background: var(--well-pressed);
+}
+
+.quiet:active:not(:disabled) {
+  background: var(--well);
+}
+
+.danger {
+  background: var(--stop-bg);
+  color: var(--stop);
+}
+
+.dangerFill {
+  background: var(--stop-fill);
+  color: var(--on-fill);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  transition: background-color 120ms;
+}
+
+.icon:active:not(:disabled) {
+  background: var(--well);
+}
+
+.icon:disabled {
+  opacity: 0.35;
+}
+
+.icon-well {
+  background: var(--well);
+}
+
+.icon-well:active:not(:disabled) {
+  background: var(--well-pressed);
+}
+
+.icon-stop {
+  color: var(--stop);
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

@@ -1,0 +1,117 @@
+.lights {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.lights i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 9px rgb(255 255 255 / 75%);
+}
+
+.effort {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  min-width: 0;
+}
+
+.effort > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.effortName {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-5);
+}
+
+.question {
+  margin-bottom: var(--gap-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.question span {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+/* The workout's own top bar and dock */
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.clockName {
+  max-width: 44vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-small);
+  font-weight: 650;
+}
+
+.clockTime {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.dock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+}
+
+.restRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+}
+
+.count {
+  flex: 1;
+  min-width: 0;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.count small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.over {
+  color: var(--good);
+}
+
+.track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--well);
+}
+
+.track div {
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}

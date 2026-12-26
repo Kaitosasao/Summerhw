@@ -1,0 +1,23 @@
+.pick {
+  position: relative;
+  display: inline-flex;
+}
+
+.full {
+  display: flex;
+}
+
+/* Kept in the page so it can be reached with a keyboard and VoiceOver. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.input:focus-visible + label {
+  outline: 3px solid var(--data-fill);
+  outline-offset: 2px;
+}

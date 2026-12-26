@@ -1,0 +1,29 @@
+html {
+  background: #f1f2f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    background: #0e1011;
+  }
+}
+
+html[data-theme='dark'] {
+  background: #0e1011;
+}
+
+.start-note {
+  max-width: 30ch;
+  margin: 40vh auto 0;
+  font: 16px/1.4 -apple-system, system-ui, sans-serif;
+  text-align: center;
+  color: #7c8186;
+  opacity: 0;
+  animation: start-note 300ms 6s forwards;
+}
+
+@keyframes start-note {
+  to {
+    opacity: 1;
+  }
+}

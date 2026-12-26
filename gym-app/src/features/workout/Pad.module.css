@@ -1,0 +1,80 @@
+.pad {
+  display: grid;
+  grid-template-columns: 3fr minmax(84px, 1.15fr);
+  gap: 7px;
+}
+
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  min-height: 44px;
+}
+
+.extra {
+  flex: 1;
+  min-width: 0;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.key,
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.word {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.key:active:not(:disabled),
+.step:active {
+  background: var(--well-pressed);
+}
+
+.key:disabled {
+  background: none;
+}
+
+.side {
+  display: grid;
+  grid-template-rows: 1fr 1fr 2fr;
+  gap: 7px;
+}
+
+.step {
+  gap: 4px;
+  background: var(--well);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.next {
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 650;
+  text-align: center;
+}
+
+.finish {
+  background: var(--good-fill);
+  color: var(--on-fill);
+}
+
+.next:active {
+  opacity: 0.85;
+}
